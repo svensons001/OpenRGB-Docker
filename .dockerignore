@@ -1,0 +1,9 @@
+.git
+.env
+.env.*
+config/
+*.log
+*.orp
+*.ors
+*.bak
+.DS_Store
