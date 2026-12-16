@@ -1,0 +1,22 @@
+services:
+  openrgb:
+    image: swensorm/openrgb:release_0.9-gui
+    container_name: openrgb-gui
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-Etc/UTC}
+      USER_ID: ${OPENRGB_USER_ID:-0}
+      GROUP_ID: ${OPENRGB_GROUP_ID:-0}
+    ports:
+      - "${OPENRGB_WEB_BIND:-127.0.0.1}:${OPENRGB_WEB_PORT:-15800}:5800"
+      - "${OPENRGB_SDK_BIND:-127.0.0.1}:6742:6742"
+    devices:
+      - "${OPENRGB_HIDRAW_DEVICE:?Set a verified host HID device in .env}:/dev/hidraw0"
+    volumes:
+      - openrgb-config:/config/xdg/config/OpenRGB
+      - ./startapp.sh:/startapp.sh:ro
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  openrgb-config:
