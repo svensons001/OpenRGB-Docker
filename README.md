@@ -49,7 +49,7 @@ Stop the service with `docker compose down`. The named `openrgb-config` volume p
 
 ## Image and licensing
 
-The Compose/startup/documentation files in this repository are licensed under the MIT License; see [LICENSE](LICENSE). OpenRGB and the third-party container image remain under their respective licenses. This repository does not include or relicense the OpenRGB binary or image.
+The Compose/startup/documentation files in this repository are licensed under the PolyForm Noncommercial License 1.0.0; see [LICENSE](LICENSE). OpenRGB and the third-party container image remain under their respective licenses. This repository does not include or relicense the OpenRGB binary or image.
 
 ## Project
 
